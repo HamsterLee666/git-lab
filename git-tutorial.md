@@ -9,8 +9,8 @@ tags:
 
 # Git 零基础教学流程
 
-> 从「命令不存在」到「成功推送到 GitHub」的完整路径。
-> 每一步都有：目标 → 操作 → 验证 → 常见问题。
+> 从「命令不存在」到「成功推送到 GitHub」的完整路径。  
+> 每一步都有：目标 → 操作 → 验证 → 常见问题。  
 > 环境：Windows 10/11 · Git 2.56.x
 
 ## 目录
@@ -43,11 +43,11 @@ git --version
 
 **三种结果，对应三条路：**
 
-| 输出 | 含义 | 下一步 |
-| --- | --- | --- |
-| `git version 2.56.1.windows.1` | 已正确安装 | 跳到第 3 步 |
-| `'git' 不是内部或外部命令` | 没装，或装了但没进 PATH | 第 1 步 |
-| 报错但你能在别处用 git | PATH 配置有问题 | 第 1 步重装最省事 |
+| 输出                             | 含义             | 下一步        |
+| ------------------------------ | -------------- | ---------- |
+| `git version 2.56.1.windows.1` | 已正确安装          | 跳到第 3 步    |
+| `'git' 不是内部或外部命令`              | 没装，或装了但没进 PATH | 第 1 步      |
+| 报错但你能在别处用 git                  | PATH 配置有问题     | 第 1 步重装最省事 |
 
 **为什么会出现「明明装了却说找不到」**
 
@@ -84,16 +84,16 @@ winget install --id Git.Git -e --source winget
 
 ### 方式二：图形安装包（能看到每一步）
 
-下载：**https://git-scm.com/download/win**（会自动下载最新的 64 位安装包）
+下载：\*\*<https://git-scm.com/download/win\*\*（会自动下载最新的> 64 位安装包）
 
 双击运行，一路 Next 即可，但下面 **3 个选项必须停下来确认**，它们直接决定后面好不好用：
 
-| 向导页面 | 选什么 | 为什么 |
-| --- | --- | --- |
-| **Select Destination Location** | 默认 `C:\Program Files\Git` 即可 | 想装到其他盘就改，但**不要**装到已有项目的目录里 |
-| **Adjusting your PATH environment** | `Git from the command line and also from 3rd-party software` | **最关键**。选它才会把 git 写进系统 PATH，这是「命令不存在」的根源。这是默认项，别改成 "Git Bash only" |
-| **Adjusting the name of the initial branch** | `Override the default branch name` → 填 `main` | 新仓库默认叫 main，跟 GitHub 一致 |
-| **Configuring the line ending conversions** | `Checkout Windows-style, commit Unix-style line endings` | 相当于 `core.autocrlf=true`，避免 Windows 换行符污染整个仓库 |
+| 向导页面                                         | 选什么                                                          | 为什么                                                                |
+| -------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------ |
+| **Select Destination Location**              | 默认 `C:\Program Files\Git` 即可                                 | 想装到其他盘就改，但**不要**装到已有项目的目录里                                         |
+| **Adjusting your PATH environment**          | `Git from the command line and also from 3rd-party software` | **最关键**。选它才会把 git 写进系统 PATH，这是「命令不存在」的根源。这是默认项，别改成 "Git Bash only" |
+| **Adjusting the name of the initial branch** | `Override the default branch name` → 填 `main`                | 新仓库默认叫 main，跟 GitHub 一致                                            |
+| **Configuring the line ending conversions**  | `Checkout Windows-style, commit Unix-style line endings`     | 相当于 `core.autocrlf=true`，避免 Windows 换行符污染整个仓库                      |
 
 其余页面保持默认：
 
@@ -134,11 +134,11 @@ where git
 
 ### 3.1 先理解配置的三个层级
 
-| 层级 | 作用范围 | 存放位置 |
-| --- | --- | --- |
-| `--system` | 整台机器所有用户 | Git 安装目录下 |
+| 层级         | 作用范围      | 存放位置                        |
+| ---------- | --------- | --------------------------- |
+| `--system` | 整台机器所有用户  | Git 安装目录下                   |
 | `--global` | 当前用户的所有仓库 | `C:\Users\<用户名>\.gitconfig` |
-| `--local` | 仅当前仓库 | 仓库内 `.git/config` |
+| `--local`  | 仅当前仓库     | 仓库内 `.git/config`           |
 
 优先级：`local > global > system`。日常几乎只改 `--global`，某个仓库需要特殊身份时才用 `--local` 覆盖。
 
@@ -242,7 +242,7 @@ ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFmumGUnItpFez9/ju+1BT/UoKiT... 你的邮箱
 
 ### 4.4 添加到 GitHub
 
-1. 打开 **https://github.com/settings/keys**
+1. 打开 **<https://github.com/settings/keys>**
 2. 点 **New SSH key**
 3. **Title** 填设备名（如 `Hamster-PC`），方便以后区分多台机器
 4. **Key type** 选 `Authentication Key`
@@ -293,11 +293,11 @@ git init
 
 `git status` 存在的全部意义就是告诉你每个文件在哪一态：
 
-| 状态 | 含义 | 颜色 |
-| --- | --- | --- |
-| untracked | 新文件，Git 还没开始管 | 红 |
-| modified | 跟踪过的文件被改了，没进暂存区 | 红 |
-| staged | 改动已进暂存区，等着提交 | 绿 |
+| 状态        | 含义               | 颜色  |
+| --------- | ---------------- | --- |
+| untracked | 新文件，Git 还没开始管    | 红   |
+| modified  | 跟踪过的文件被改了，没进暂存区  | 红   |
+| staged    | 改动已进暂存区，等着提交     | 绿   |
 | committed | 已进历史，工作区与它一致（干净） | 无提示 |
 
 ### 5.4 走完第一次提交
@@ -322,12 +322,12 @@ git lg                    # 看到提交历史
 
 ### 5.5 `git add` 的四种写法
 
-| 命令 | 含义 |
-| --- | --- |
-| `git add 文件名` | 只加指定文件 |
-| `git add .` | 当前目录及子目录的所有改动（**不含删除**） |
-| `git add -A` | 全部改动，**包含**删除 |
-| `git add -u` | 只处理已跟踪文件的修改和删除，不管新文件 |
+| 命令            | 含义                      |
+| ------------- | ----------------------- |
+| `git add 文件名` | 只加指定文件                  |
+| `git add .`   | 当前目录及子目录的所有改动（**不含删除**） |
+| `git add -A`  | 全部改动，**包含**删除           |
+| `git add -u`  | 只处理已跟踪文件的修改和删除，不管新文件    |
 
 `add .` 不处理删除这一点经常坑人：删了文件后 `add .`，`git status` 里它还是「已删除但未暂存」。
 
@@ -384,11 +384,11 @@ git log -- README.md           # 只看这个文件的历史
 
 ### 6.2 `git diff` 的三层对比
 
-| 命令 | 比较的是 | 用来看什么 |
-| --- | --- | --- |
-| `git diff` | 工作区 ↔ 暂存区 | 改了但还没 add 的内容 |
+| 命令                  | 比较的是       | 用来看什么          |
+| ------------------- | ---------- | -------------- |
+| `git diff`          | 工作区 ↔ 暂存区  | 改了但还没 add 的内容  |
 | `git diff --staged` | 暂存区 ↔ 上次提交 | 已经 add、即将提交的内容 |
-| `git diff HEAD` | 工作区 ↔ 上次提交 | 所有未提交的改动 |
+| `git diff HEAD`     | 工作区 ↔ 上次提交 | 所有未提交的改动       |
 
 记忆法：**不带参数比「还没 add 的」，`--staged` 比「已经 add 的」。**
 
@@ -419,15 +419,15 @@ git show HEAD:README.md      # 看某次提交里这个文件的内容（不切�
 
 ### 7.1 决策表
 
-| 改动停在哪 | 想干什么 | 命令 |
-| --- | --- | --- |
-| 改了文件，没 add | 丢弃改动 | `git restore 文件` ⚠️ |
-| add 了，没 commit | 从暂存区撤出 | `git restore --staged 文件` |
-| commit 了，说明写错 | 改说明 | `git commit --amend -m "新说明"` |
-| commit 了，忘了加文件 | 补进上次提交 | `git add 文件 && git commit --amend --no-edit` |
-| commit 了，想撤销保留代码 | 软回退 | `git reset --soft HEAD~1` |
-| commit 了，想彻底抹掉 | 硬回退 | `git reset --hard HEAD~1` ⚠️ |
-| 已经 push 了 | 安全撤销 | `git revert 哈希` |
+| 改动停在哪            | 想干什么   | 命令                                           |
+| ---------------- | ------ | -------------------------------------------- |
+| 改了文件，没 add       | 丢弃改动   | `git restore 文件` ⚠️                          |
+| add 了，没 commit   | 从暂存区撤出 | `git restore --staged 文件`                    |
+| commit 了，说明写错    | 改说明    | `git commit --amend -m "新说明"`                |
+| commit 了，忘了加文件   | 补进上次提交 | `git add 文件 && git commit --amend --no-edit` |
+| commit 了，想撤销保留代码 | 软回退    | `git reset --soft HEAD~1`                    |
+| commit 了，想彻底抹掉   | 硬回退    | `git reset --hard HEAD~1` ⚠️                 |
+| 已经 push 了        | 安全撤销   | `git revert 哈希`                              |
 
 ### 7.2 `restore`：最常用的两条
 
@@ -440,11 +440,11 @@ git restore --staged README.md   # 只从暂存区撤出，改动还在工作区
 
 ### 7.3 `reset` 三种模式
 
-| 模式 | HEAD 指向 | 暂存区 | 工作区 |
-| --- | --- | --- | --- |
-| `--soft` | 回退 | 保留 | 保留 |
-| `--mixed`（默认） | 回退 | 回退 | 保留 |
-| `--hard` | 回退 | 回退 | 回退 |
+| 模式            | HEAD 指向 | 暂存区 | 工作区 |
+| ------------- | ------- | --- | --- |
+| `--soft`      | 回退      | 保留  | 保留  |
+| `--mixed`（默认） | 回退      | 回退  | 保留  |
+| `--hard`      | 回退      | 回退  | 回退  |
 
 一句话记法：**soft 只挪指针，mixed 连暂存区一起清，hard 连工作区一起清。**
 
@@ -502,6 +502,7 @@ git reset --hard d4e5f6a
 
 创建分支时，新分支和 `main` 指向**同一个提交**。之后在新分支上提交，只有新分支的指针往前走。
 
+
 ### 8.2 基本操作
 
 ```bash
@@ -524,10 +525,10 @@ git switch main          # 先切到接收方
 git merge feature        # 把 feature 合进来
 ```
 
-**情况一：fast-forward（快进）**
+**情况一：fast-forward（快进）**  
 `main` 从分叉后没动过 → Git 只把 `main` 指针往前挪到 `feature` 的最新提交，不产生新提交，历史是一条直线。
 
-**情况二：三方合并**
+**情况二：三方合并**  
 `main` 上也有了新提交 → 两条线真正分叉。Git 比较 `main` 最新、`feature` 最新、共同祖先三个版本，自动生成**合并提交**（有两个父提交）。
 
 ### 8.4 冲突：Git 不敢替你决定
@@ -620,7 +621,7 @@ git diff main origin/main        # 具体差异
 
 ### 9.4 推送到远程
 
-**先在 GitHub 网页创建仓库**（https://github.com/new），**不要勾选 README / .gitignore / license**，保持空仓库。勾了会产生一个无关提交，push 直接被拒。
+**先在 GitHub 网页创建仓库**（<https://github.com/new），\*\*不要勾选> README / .gitignore / license\*\*，保持空仓库。勾了会产生一个无关提交，push 直接被拒。
 
 然后：
 
@@ -669,11 +670,11 @@ PR（GitLab 叫 Merge Request）**不是 Git 的功能，是平台的功能**。
 
 ### 9.7 三个常见故障
 
-| 报错 | 原因 | 处理 |
-| --- | --- | --- |
-| `rejected (fetch first)` | 远程有新提交 | `git pull` 后再 push |
-| `no upstream branch` | 新分支没建立跟踪 | `git push -u origin 分支名` |
-| `You are in 'detached HEAD' state` | 切到了某个提交而非分支 | `git switch main` 回去 |
+| 报错                                 | 原因          | 处理                       |
+| ---------------------------------- | ----------- | ------------------------ |
+| `rejected (fetch first)`           | 远程有新提交      | `git pull` 后再 push       |
+| `no upstream branch`               | 新分支没建立跟踪    | `git push -u origin 分支名` |
+| `You are in 'detached HEAD' state` | 切到了某个提交而非分支 | `git switch main` 回去     |
 
 `detached HEAD` 补充：`git checkout 哈希` 会让 HEAD 直接指向提交而非分支。这时可以看代码、可以提交，但**那些提交不属于任何分支**，切走就找不到（除非记住哈希或查 reflog）。只想看历史代码用 `git show 哈希:文件名` 更安全。
 
@@ -754,18 +755,18 @@ git lg              # 看到分叉再汇合的图形
 
 ## 排错手册
 
-| 现象 | 真实原因 | 处理 |
-| --- | --- | --- |
-| `'git' 不是内部或外部命令` | 没装，或装了没进 PATH（可能是工具自带的便携版） | 重装 Git for Windows，PATH 选 "Git from the command line and also from 3rd-party software" |
-| `bash: $'\302\203git': command not found` | 复制粘贴混入不可见控制字符（U+0083） | `Ctrl+U` 清空当前行手动重敲；用 `od -c` 查隐藏字符 |
-| 提示符出现 `(GIT_DIR!)` | 在 `.git` 目录里执行命令 | `cd` 出 `.git`，工作永远在仓库根目录做 |
-| `Repository not found` | 仓库还没在 GitHub 上创建，或名字不对 | 先在网页建空仓库，再推本地 |
-| remote 地址含中文/占位符 | 复制了模板没改 | `git remote set-url origin 正确地址` |
-| `git diff --staged` 有输出 | add 了但还没 commit | 补 `git commit` |
-| `LF will be replaced by CRLF` | `core.autocrlf=true` 的正常提示 | 忽略，仓库里存的永远是 LF |
-| `nothing to commit, working tree clean` | 没有新改动，或已经提交过 | 正常状态，用 `git lg` 确认历史 |
-| `rejected (fetch first)` | 远程有新提交 | `git pull` 后再 push |
-| `fatal: not a git repository` | 当前目录不是仓库 | `cd` 到仓库根目录，或 `git init` |
+| 现象                                        | 真实原因                       | 处理                                                                                     |
+| ----------------------------------------- | -------------------------- | -------------------------------------------------------------------------------------- |
+| `'git' 不是内部或外部命令`                         | 没装，或装了没进 PATH（可能是工具自带的便携版） | 重装 Git for Windows，PATH 选 "Git from the command line and also from 3rd-party software" |
+| `bash: $'\302\203git': command not found` | 复制粘贴混入不可见控制字符（U+0083）      | `Ctrl+U` 清空当前行手动重敲；用 `od -c` 查隐藏字符                                                     |
+| 提示符出现 `(GIT_DIR!)`                        | 在 `.git` 目录里执行命令           | `cd` 出 `.git`，工作永远在仓库根目录做                                                              |
+| `Repository not found`                    | 仓库还没在 GitHub 上创建，或名字不对     | 先在网页建空仓库，再推本地                                                                          |
+| remote 地址含中文/占位符                          | 复制了模板没改                    | `git remote set-url origin 正确地址`                                                       |
+| `git diff --staged` 有输出                   | add 了但还没 commit            | 补 `git commit`                                                                         |
+| `LF will be replaced by CRLF`             | `core.autocrlf=true` 的正常提示 | 忽略，仓库里存的永远是 LF                                                                         |
+| `nothing to commit, working tree clean`   | 没有新改动，或已经提交过               | 正常状态，用 `git lg` 确认历史                                                                   |
+| `rejected (fetch first)`                  | 远程有新提交                     | `git pull` 后再 push                                                                     |
+| `fatal: not a git repository`             | 当前目录不是仓库                   | `cd` 到仓库根目录，或 `git init`                                                               |
 
 ---
 
@@ -835,5 +836,7 @@ git push -u origin 分支名
 ```
 
 ---
+
+remark：先把文件放进 本地仓库后 → 再 git add → 再 commit → 再push
 
 *教学进度：第 0–9 步完成。进阶内容（rebase、stash、tag、cherry-pick）建议在真实项目中遇到场景时再学。*
